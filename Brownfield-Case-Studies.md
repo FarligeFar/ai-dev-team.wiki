@@ -1,10 +1,9 @@
 # Brownfield Case Studies
 
-Real-world walkthroughs of adopting **ai-dev-team** inside existing repositories. These case studies live in the Wiki so the [template repository](https://github.com/FarligeFar/ai-dev-team) itself stays lean, generic, and stack-agnostic.
-
+Real-world walkthroughs of adopting **ai-dev-team** inside existing repositories. 
 ---
 
-## Case Study 1: `NumberGuessingGame` (Python CLI — 3 Full Release Cycles)
+## Case Study: `NumberGuessingGame` (Python CLI — 3 Full Release Cycles)
 
 - **Repository:** [`FarligeFar/NumberGuessingGame`](https://github.com/FarligeFar/NumberGuessingGame)
 - **Baseline:** `8b64787` (small Python CLI game with `guess.py`, `test_guess.py`, and basic CI)
