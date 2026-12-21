@@ -18,9 +18,11 @@
 | Page | What It Covers |
 | :--- | :--- |
 | [Getting Started](Getting-Started) | Greenfield vs. brownfield setup, what to copy vs. skip, and a first 10-minute workflow |
+| [Agent Gallery](Agent-Gallery) | Peer team diagram, comparison matrix, core role cards ([Architect](Agent-Architect), [Engineer](Agent-Engineer), [Reviewer](Agent-Reviewer), [QA Tester](Agent-QA-Tester)), and optional Optimizer |
 | [Tool Compatibility and Quirks](Tool-Compatibility-and-Quirks) | Antigravity, Claude Code, Cursor, Copilot, Codex/Zed mapping, PowerShell pitfalls, and enforcement limits |
 | [FAQ and Troubleshooting](FAQ-and-Troubleshooting) | Quick answers on role sizing, broken brownfield links, bootstrap verification, upstream updates, and CI |
 | [Design Decisions](Design-Decisions) | Why plain Markdown, parallel peers, no 5th orchestrator role, 2 playbooks, and opt-in `features/` |
+| [Brownfield Case Studies](Brownfield-Case-Studies) | Real-world walkthrough of injecting `ai-dev-team` into `NumberGuessingGame` across 3 releases (R1–R3) |
 
 ---
 

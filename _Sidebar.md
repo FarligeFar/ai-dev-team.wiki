@@ -2,9 +2,15 @@
 
 - [Home](Home)
 - [Getting Started](Getting-Started)
+- [Agent Gallery](Agent-Gallery)
+  - [Architect](Agent-Architect)
+  - [Engineer](Agent-Engineer)
+  - [Reviewer](Agent-Reviewer)
+  - [QA Tester](Agent-QA-Tester)
 - [Tool Compatibility and Quirks](Tool-Compatibility-and-Quirks)
 - [FAQ and Troubleshooting](FAQ-and-Troubleshooting)
 - [Design Decisions](Design-Decisions)
+- [Brownfield Case Studies](Brownfield-Case-Studies)
 
 ### Core Files (`main`)
 
