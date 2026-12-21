@@ -22,6 +22,7 @@
 | [Tool Compatibility and Quirks](Tool-Compatibility-and-Quirks) | Antigravity, Claude Code, Cursor, Copilot, Codex/Zed mapping, PowerShell pitfalls, and enforcement limits |
 | [FAQ and Troubleshooting](FAQ-and-Troubleshooting) | Quick answers on role sizing, broken brownfield links, bootstrap verification, upstream updates, and CI |
 | [Design Decisions](Design-Decisions) | Why plain Markdown, parallel peers, no 5th orchestrator role, 2 playbooks, and opt-in `features/` |
+| [Optional Features](Optional-Features) | Decoupled opt-in modules disabled by default: [ATDD (Acceptance-Driven Dev)](Feature-Acceptance-Driven-Development) (with `NumberGuessingGame` walkthrough) and [Self-Optimization](Feature-Self-Optimization) |
 | [Brownfield Case Studies](Brownfield-Case-Studies) | Real-world walkthrough of injecting `ai-dev-team` into `NumberGuessingGame` across 3 releases (R1–R3) |
 
 ---

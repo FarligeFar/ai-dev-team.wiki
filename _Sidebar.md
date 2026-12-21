@@ -12,6 +12,12 @@
 - [Design Decisions](Design-Decisions)
 - [Brownfield Case Studies](Brownfield-Case-Studies)
 
+### Optional Features
+
+- [Optional Features](Optional-Features)
+  - [ATDD (Acceptance-Driven Dev)](Feature-Acceptance-Driven-Development)
+  - [Self-Optimization](Feature-Self-Optimization)
+
 ### Core Files (`main`)
 
 - [`AGENTS.md`](https://github.com/FarligeFar/ai-dev-team/blob/main/AGENTS.md)
