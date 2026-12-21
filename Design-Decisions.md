@@ -1,41 +1,25 @@
 # Design Decisions
 
-Short rationale behind the core choices in `ai-dev-team`.
+Short rationale behind the core choices in `ai-dev-team` (maintainer reference).
 
 ---
 
 ## 1. Plain Markdown as the Single Source of Truth
 
-Every core contract, role prompt, and playbook lives in plain Markdown (`AGENTS.md`, `roles/`, `playbooks/`).
-
-- **Why:** Works in any IDE, CLI, or multi-agent runner without SDKs, build steps, or vendor lock-in.
-- **How adapters stay thin:** Tool folders under [`adapters/`](https://github.com/FarligeFar/ai-dev-team/tree/main/adapters) point back to `AGENTS.md` instead of duplicating rules—so upstream rule updates apply in one place.
+Core contracts, role prompts, and playbooks live in plain Markdown (`AGENTS.md`, `roles/`, `playbooks/`). Tool folders under [`adapters/`](https://github.com/FarligeFar/ai-dev-team/tree/main/adapters) stay thin and point back to `AGENTS.md` instead of duplicating full role prompts or playbooks—no SDKs, build steps, or vendor lock-in.
 
 ## 2. Collaborative Parallel Peers, Not Waterfall
 
-Instead of passing work sequentially down an assembly line (`A → B → C → D`), roles collaborate around [`AGENTS.md`](https://github.com/FarligeFar/ai-dev-team/blob/main/AGENTS.md):
+Roles collaborate around [`AGENTS.md`](https://github.com/FarligeFar/ai-dev-team/blob/main/AGENTS.md) instead of passing work strictly down a linear chain. `Reviewer` and `QA Tester` run in parallel as soon as a diff exists, and any role may push back with concrete evidence. See [`docs/orchestration-guide.md`](https://github.com/FarligeFar/ai-dev-team/blob/main/docs/orchestration-guide.md) for the collaboration patterns.
 
-- `Reviewer` and `QA Tester` run **in parallel** the moment a diff exists.
-- Any role can push back with evidence (spec ambiguity, security risk, or failing repro).
-- See [`docs/orchestration-guide.md`](https://github.com/FarligeFar/ai-dev-team/blob/main/docs/orchestration-guide.md) for the 5 core collaboration patterns.
+## 3. No `roles/orchestrator.md`
 
-## 3. Why No `roles/orchestrator.md`
+The template stops at the four core roles (`architect`, `engineer`, `reviewer`, `qa-tester`). Coordination belongs with the Human Lead, the host runner, and the verification gate rather than a dedicated manager persona that relays messages.
 
-The team intentionally stops at **4 roles** (`architect`, `engineer`, `reviewer`, `qa-tester`) rather than adding a 5th "orchestrator" persona.
+## 4. Two Core Playbooks
 
-- **Why:** Coordination is handled better by the Human Lead, host runner (e.g., `/teamwork` or `/swarm`), and an explicit **re-verification gate** in [`team-protocol.md`](https://github.com/FarligeFar/ai-dev-team/blob/main/adapters/antigravity/.agents/rules/team-protocol.md) than by burning extra tokens on a manager persona that relays messages.
+Only [`bootstrap.md`](https://github.com/FarligeFar/ai-dev-team/blob/main/playbooks/bootstrap.md) (adoption) and [`pr-checklist.md`](https://github.com/FarligeFar/ai-dev-team/blob/main/playbooks/pr-checklist.md) (pre-merge readiness) ship at the core. Narrow, reusable checklists keep context lean and easier to maintain.
 
-## 4. Why 2 Playbooks Instead of 10
+## 5. Decoupled Optional `features/`
 
-Only [`bootstrap.md`](https://github.com/FarligeFar/ai-dev-team/blob/main/playbooks/bootstrap.md) (adoption) and [`pr-checklist.md`](https://github.com/FarligeFar/ai-dev-team/blob/main/playbooks/pr-checklist.md) (pre-merge readiness) ship at the core.
-
-- **Why:** Always-on docs bloat agent context and burn subscription quota on every turn (see [`docs/quota-tips.md`](https://github.com/FarligeFar/ai-dev-team/blob/main/docs/quota-tips.md)). Narrow, reusable checklists beat sprawling process manuals.
-
-## 5. Why Optional `features/` Stay Decoupled and Off by Default
-
-Modules in [`features/`](https://github.com/FarligeFar/ai-dev-team/tree/main/features) solve real problems for mature teams:
-
-- [`self-optimization`](https://github.com/FarligeFar/ai-dev-team/blob/main/features/self-optimization/README.md) — Crystallizes repeated tasks into cheap verified artifacts with shadow-verification and fallback-on-drift.
-- [`acceptance-driven-dev`](https://github.com/FarligeFar/ai-dev-team/blob/main/features/acceptance-driven-dev/README.md) — Locks black-box acceptance tests before implementation with red-on-base proof and optional `CODEOWNERS`/CI templates.
-
-Keeping them decoupled and disabled by default protects small repos from unnecessary ceremony while preserving a clean opt-in path.
+Opt-in modules under [`features/`](https://github.com/FarligeFar/ai-dev-team/tree/main/features) (`acceptance-driven-dev` and `self-optimization`) stay decoupled and disabled by default so smaller repos avoid unnecessary ceremony while preserving a clear opt-in path.

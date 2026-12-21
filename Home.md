@@ -1,37 +1,61 @@
 # ai-dev-team Wiki
 
-**ai-dev-team** is a vendor-neutral GitHub template repository for running a collaborative multi-agent software engineering team using plain Markdown—no proprietary framework lock-in, no rigid waterfall.
+- **Plain Markdown, no framework lock-in:** A single [`AGENTS.md`](https://github.com/FarligeFar/ai-dev-team/blob/main/AGENTS.md) contract, four peer role prompts, and two checklists that work in any editor or CLI.
+- **Built for existing and new repos:** Copy only core files into a brownfield repo without overwriting `README.md`, `LICENSE`, or CI, or generate a new repo from the template.
+- **Opt-in rigor:** Advanced modules like [ATDD](Feature-Acceptance-Driven-Development) and [Self-Optimization](Feature-Self-Optimization) stay decoupled and disabled by default.
 
-> **New repo?** Click [**Use this template**](https://github.com/FarligeFar/ai-dev-team/generate) on GitHub, fill in 5 lines in [`AGENTS.md`](https://github.com/FarligeFar/ai-dev-team/blob/main/AGENTS.md), and start shipping.
-
----
-
-## Start Here
-
-- **Starting a fresh repo (Greenfield):** Jump to [Getting Started](Getting-Started#greenfield-vs-brownfield) — clone or generate from the template, replace the placeholders in `Project Context`, and run your first prompt from [`examples/demo-prompts.md`](https://github.com/FarligeFar/ai-dev-team/blob/main/examples/demo-prompts.md).
-- **Adopting in an existing repo (Brownfield):** Follow [`playbooks/bootstrap.md`](https://github.com/FarligeFar/ai-dev-team/blob/main/playbooks/bootstrap.md) to copy only missing core files without clobbering `README.md`, `LICENSE`, or existing tool configs.
+**Is it for you?** Good fit if you want structured human-in-the-loop agent roles without SDKs; not a fit if you need fully unattended execution or OS-level sandboxing from Markdown alone. Read [Why and Limitations](Why-and-Limitations) first.
 
 ---
 
-## Wiki Pages
+## The 10-Minute Path
 
-| Page | What It Covers |
-| :--- | :--- |
-| [Getting Started](Getting-Started) | Greenfield vs. brownfield setup, what to copy vs. skip, and a first 10-minute workflow |
-| [Agent Gallery](Agent-Gallery) | Peer team diagram, comparison matrix, core role cards ([Architect](Agent-Architect), [Engineer](Agent-Engineer), [Reviewer](Agent-Reviewer), [QA Tester](Agent-QA-Tester)), and optional Optimizer |
-| [Tool Compatibility and Quirks](Tool-Compatibility-and-Quirks) | Antigravity, Claude Code, Cursor, Copilot, Codex/Zed mapping, PowerShell pitfalls, and enforcement limits |
-| [FAQ and Troubleshooting](FAQ-and-Troubleshooting) | Quick answers on role sizing, broken brownfield links, bootstrap verification, upstream updates, and CI |
-| [Design Decisions](Design-Decisions) | Why plain Markdown, parallel peers, no 5th orchestrator role, 2 playbooks, and opt-in `features/` |
-| [Optional Features](Optional-Features) | Decoupled opt-in modules disabled by default: [ATDD (Acceptance-Driven Dev)](Feature-Acceptance-Driven-Development) (with `NumberGuessingGame` walkthrough) and [Self-Optimization](Feature-Self-Optimization) |
-| [Brownfield Case Studies](Brownfield-Case-Studies) | Real-world walkthrough of injecting `ai-dev-team` into `NumberGuessingGame` across 3 releases (R1–R3) |
+1. Decide your path (**greenfield** template vs. **brownfield** existing repo) in [Getting Started](Getting-Started).
+2. Fill the 5 `Project Context` lines in `AGENTS.md` and run every command once.
+3. Optionally wire your editor/CLI with [Tool Compatibility and Quirks](Tool-Compatibility-and-Quirks).
+4. Review the peer team in [Agent Gallery](Agent-Gallery) and run your first prompt from [`examples/demo-prompts.md`](https://github.com/FarligeFar/ai-dev-team/blob/main/examples/demo-prompts.md).
+
+### One Normal PR
+
+- **Typo / tiny low-risk edit:** `Engineer` runs Section 1 of [`playbooks/pr-checklist.md`](https://github.com/FarligeFar/ai-dev-team/blob/main/playbooks/pr-checklist.md) (excluding auth, secrets, public APIs, DB schemas, CI/config).
+- **Normal feature / bug fix:** `Engineer` implements → parallel `Reviewer` (read-only) + `QA Tester` verify → [`playbooks/pr-checklist.md`](https://github.com/FarligeFar/ai-dev-team/blob/main/playbooks/pr-checklist.md) → `Human Lead` merges.
+- See [`docs/orchestration-guide.md`](https://github.com/FarligeFar/ai-dev-team/blob/main/docs/orchestration-guide.md) for parallel handoff patterns.
+
+```mermaid
+flowchart TB
+    Human(["Human Lead<br/>(Goals & Final Approval)"])
+    Contract["AGENTS.md<br/>(Shared Contract & Guardrails)"]
+
+    Architect["Architect<br/>Design, APIs & Plans"]
+    Engineer["Engineer<br/>Focused Implementation"]
+    Reviewer["Reviewer (Read-Only)<br/>Diff, Security & Edge Cases"]
+    QA["QA Tester<br/>Test Suites & UI Verification"]
+
+    Human <--> Contract
+    Contract --- Architect
+    Contract --- Engineer
+    Contract --- Reviewer
+    Contract --- QA
+
+    Architect <-->|"Spec feedback & trade-offs"| Engineer
+    Engineer <-->|"Review findings & fixes"| Reviewer
+    Engineer <-->|"Repro steps & test gaps"| QA
+    Architect <-->|"Acceptance criteria & edge cases"| QA
+    Reviewer <-.->|"Early security / API audit"| Architect
+```
 
 ---
 
-## Canonical Sources on `main`
+## Pages
 
-This wiki links out instead of duplicating rules or role prompts:
+- [Why and Limitations](Why-and-Limitations)
+- [Getting Started](Getting-Started)
+- [Tool Compatibility and Quirks](Tool-Compatibility-and-Quirks)
+- [FAQ and Troubleshooting](FAQ-and-Troubleshooting)
+- [Glossary](Glossary)
+- [Agent Gallery](Agent-Gallery)
+- [Optional Features](Optional-Features) ([ATDD](Feature-Acceptance-Driven-Development), [Self-Optimization](Feature-Self-Optimization))
+- [Worked Example: NumberGuessingGame](Brownfield-Case-Studies) ([Appendix](Brownfield-Case-Study-Appendix))
+- [Design Decisions](Design-Decisions) *(Maintainers)*
 
-- [`AGENTS.md`](https://github.com/FarligeFar/ai-dev-team/blob/main/AGENTS.md) — Single source of truth for project context, roles, guardrails, and handoffs
-- [`README.md`](https://github.com/FarligeFar/ai-dev-team/blob/main/README.md) — Overview, team diagram, and repository layout
-- [`docs/orchestration-guide.md`](https://github.com/FarligeFar/ai-dev-team/blob/main/docs/orchestration-guide.md) — Parallel collaboration patterns and Antigravity runner mappings
-- [`docs/quota-tips.md`](https://github.com/FarligeFar/ai-dev-team/blob/main/docs/quota-tips.md) — Keeping multi-agent runs lean on subscription quotas
+*Last verified against `main`: [`4aadba8`](https://github.com/FarligeFar/ai-dev-team/commit/4aadba8) (`2026-12-21`).*
